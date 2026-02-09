@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+    <div class="container">
+        <form id="form">
+            <h1 style="text-align: center; color: #30364F;">FORM</h1>
+            <p>Name</p>
+            <input placeholder="type name here" class="text" id="name"/>
+            <p class="error" id="error1"></p>
+            <p>Email</p>
+            <input placeholder="type email here" class="text" id="email"/>
+            <p class="error" id="error2"></p>
+            <p>Address</p>
+            <input placeholder="type address here" class="text" id="address"/>
+            <p class="error" id="error3"></p>
+            <div style="margin-top: 2em;">
+                <span>
+                    <input class="radio" type="radio" id="male" name="gender"/> 
+                    <label for="male">Male</label>
+                </span>
+                <span>
+                    <input class="radio" type="radio" id="female" name="gender"/> 
+                    <label for="female">Female</label>
+                </span>
+            </div>
+            <p class="error" id="error4"></p>
+            <button type="submit" id="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById("form");
+
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const addressInput = document.getElementById("address");
+        const genderRadios = document.querySelectorAll('input[name="gender"]');
+
+        const error1 = document.getElementById("error1");
+        const error2 = document.getElementById("error2");
+        const error3 = document.getElementById("error3");
+        const error4 = document.getElementById("error4");
+
+        nameInput.addEventListener("keyup", () => {
+            if (nameInput.value.trim() === "") {
+                error1.textContent = "Name is required";
+            } else {
+                error1.textContent = "";
+            }
+        });
+        emailInput.addEventListener("keyup", () => {
+            if (emailInput.value.trim() === "") {
+                error2.textContent = "Email is required";
+            } else if (!emailInput.value.includes("@")) {
+                error2.textContent = "Email is not valid";
+            } else {
+                error2.textContent = "";
+            }
+        });
+        addressInput.addEventListener("keyup", () => {
+            if (addressInput.value.trim() === "") {
+                error3.textContent = "Address is required";
+            } else {
+                error3.textContent = "";
+            }
+        });
+        genderRadios.forEach(radio => {
+            radio.addEventListener("change", () => {
+                if (!document.querySelector('input[name="gender"]:checked')) {
+                    error4.textContent = "Gender is required";
+                } else {
+                    error4.textContent = "";
+                }
+            });
+        });
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            let valid = true;
+            if (nameInput.value.trim() === "") {
+                error1.textContent = "Name is required";
+                valid = false;
+            }
+            if (emailInput.value.trim() === "") {
+                error2.textContent = "Email is required";
+                valid = false;
+            } else if (!emailInput.value.includes("@")) {
+                error2.textContent = "Email is not valid";
+                valid = false;
+            }
+            if (addressInput.value.trim() === "") {
+                error3.textContent = "Address is required";
+                valid = false;
+            }
+            if (!document.querySelector('input[name="gender"]:checked')) {
+                error4.textContent = "Gender is required";
+                valid = false;
+            }
+            if (valid) {
+                error4.style.color = "green";
+                error4.textContent = "Form submitted successfully!";
+                form.reset();
+            }
+        });
+    </script>
+</body>
+</html>
