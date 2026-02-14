@@ -7,7 +7,9 @@
     <link href="style.css" rel="stylesheet"/>
 </head>
 <body>
+    <!-- container biar gampang taro ditengah pake flexbox -->
     <div class="container">
+        <!-- pake form karena buat ngisi data -->
         <form id="form">
             <h1 style="text-align: center; color: #30364F;">FORM</h1>
             <p>Name</p>
@@ -35,76 +37,81 @@
     </div>
 
     <script>
+        //ambil form, semua input, dan semua error message box
         const form = document.getElementById("form");
 
         const nameInput = document.getElementById("name");
         const emailInput = document.getElementById("email");
         const addressInput = document.getElementById("address");
-        const genderRadios = document.querySelectorAll('input[name="gender"]');
+        const genderRadios = document.querySelectorAll('input[name="gender"]'); 
 
         const error1 = document.getElementById("error1");
         const error2 = document.getElementById("error2");
         const error3 = document.getElementById("error3");
         const error4 = document.getElementById("error4");
 
+        //ketika kita abis ketik 1 huruf,
         nameInput.addEventListener("keyup", () => {
-            if (nameInput.value.trim() === "") {
+            if (nameInput.value.trim() === "") { //kalo nama kosong bakal muncul error message dibawah input
                 error1.textContent = "Name is required";
             } else {
-                error1.textContent = "";
+                error1.textContent = ""; //kalo udah isi 1 huruf aja, error message bakal ilang
             }
         });
+        //ketika kita abis ketik 1 huruf,
         emailInput.addEventListener("keyup", () => {
-            if (emailInput.value.trim() === "") {
+            if (emailInput.value.trim() === "") { //kalo nama kosong bakal muncul error message dibawah input
                 error2.textContent = "Email is required";
-            } else if (!emailInput.value.includes("@")) {
-                error2.textContent = "Email is not valid";
+            } else if (!emailInput.value.includes("@")) { //kalo gada @ di bagian email (semua email pasti ada @)
+                error2.textContent = "Email is not valid"; //bakal muncul error
             } else {
-                error2.textContent = "";
+                error2.textContent = ""; //kalo udah isi 1 huruf aja, error message bakal ilang
             }
         });
+        //ketika kita abis ketik 1 huruf,
         addressInput.addEventListener("keyup", () => {
-            if (addressInput.value.trim() === "") {
-                error3.textContent = "Address is required";
+            if (addressInput.value.trim() === "") { //kalo kosong bakal muncul error
+                error3.textContent = "Address is required"; //error message
             } else {
-                error3.textContent = "";
+                error3.textContent = ""; //kalo udah isi 1 huruf aja, error message bakal ilang
             }
         });
-        genderRadios.forEach(radio => {
-            radio.addEventListener("change", () => {
-                if (!document.querySelector('input[name="gender"]:checked')) {
-                    error4.textContent = "Gender is required";
+        genderRadios.forEach(radio => { //manggil semua radio input
+            radio.addEventListener("change", () => { //kalo terdeteksi ada yang ganti input (dari kosong ke selected/pindah pilihan)
+                if (!document.querySelector('input[name="gender"]:checked')) { //kalo gada yang di checklist
+                    error4.textContent = "Gender is required"; //error muncul
                 } else {
-                    error4.textContent = "";
+                    error4.textContent = ""; //error ilang kalo udah ada yang di checklist
                 }
             });
         });
+        //persiapan untuk submit, validasi pertama (kalo pas validasi ini udah ok, ya langsung selesai. Kalo belum sesuai baru validasi yang atas jalan)
         form.addEventListener("submit", function (e) {
-            e.preventDefault();
-            let valid = true;
-            if (nameInput.value.trim() === "") {
-                error1.textContent = "Name is required";
-                valid = false;
+            e.preventDefault(); //biar ga ke submit setiap ada input
+            let valid = true; //flag buat kalo udah sesuai semua
+            if (nameInput.value.trim() === "") { //kalo kosong,
+                error1.textContent = "Name is required"; //error
+                valid = false; //ubah valid jadi false
             }
-            if (emailInput.value.trim() === "") {
-                error2.textContent = "Email is required";
-                valid = false;
-            } else if (!emailInput.value.includes("@")) {
-                error2.textContent = "Email is not valid";
-                valid = false;
+            if (emailInput.value.trim() === "") { //kalo input bagian ini kosong, error akan muncul
+                error2.textContent = "Email is required"; //error message
+                valid = false; //ubah valid jadi false
+            } else if (!emailInput.value.includes("@")) { //kalo email gada @, akan muncul error
+                error2.textContent = "Email is not valid"; //error message
+                valid = false; //ubah valid jadi false
             }
-            if (addressInput.value.trim() === "") {
-                error3.textContent = "Address is required";
-                valid = false;
+            if (addressInput.value.trim() === "") { //kalo input bagian ini kosong, error akan muncul
+                error3.textContent = "Address is required"; //error message
+                valid = false; //ubah valid jadi false
             }
-            if (!document.querySelector('input[name="gender"]:checked')) {
-                error4.textContent = "Gender is required";
-                valid = false;
+            if (!document.querySelector('input[name="gender"]:checked')) { //kalo input bagian ini kosong, error akan muncul
+                error4.textContent = "Gender is required"; //error message
+                valid = false; //ubah valid jadi false
             }
-            if (valid) {
-                error4.style.color = "green";
-                error4.textContent = "Form submitted successfully!";
-                form.reset();
+            if (valid) { //kalo semua udah sesuai
+                error4.style.color = "green"; //ubah warna error message yang paling bawah ke ijo
+                error4.textContent = "Form submitted successfully!"; //ganti isi message sebagai penanda kalo udah sesuai
+                form.reset();// kosongin form
             }
         });
     </script>
